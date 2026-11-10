@@ -44,11 +44,29 @@ class WordSearchGridGeneratorTest {
     }
 
     @Test
-    fun gridIsSquareFullyFilledAndBigEnough() {
-        val grid = WordSearchGridGenerator.generate("Computer", labels, random = Random(1))
-        assertTrue(grid.size >= maxOf("Computer".length + 2, 10))
-        assertEquals(grid.size, grid.letters.size)
-        assertTrue(grid.letters.all { row -> row.size == grid.size && row.all { it in 'A'..'Z' } })
+    fun gridIsRectangularFullyFilledAndFitsTheTarget() {
+        val grid = WordSearchGridGenerator.generate("Computer", labels, rows = 7, cols = 12, random = Random(1))
+        assertEquals(7, grid.rows)
+        assertEquals(12, grid.cols)
+        assertEquals(grid.rows, grid.letters.size)
+        assertTrue(grid.letters.all { row -> row.size == grid.cols && row.all { it in 'A'..'Z' } })
+    }
+
+    @Test
+    fun gridWidensWhenTargetIsLongerThanColumns() {
+        val grid = WordSearchGridGenerator.generate("Yesterday", labels, rows = 5, cols = 6, random = Random(3))
+        assertEquals(9, grid.cols)
+        assertNotNull(grid.placements.firstOrNull { it.word == "YESTERDAY" })
+    }
+
+    @Test
+    fun placementsStayInsideTheGrid() {
+        for (seed in 0 until 200) {
+            val grid = WordSearchGridGenerator.generate("Yesterday", labels, decoyCount = 4, random = Random(seed))
+            for (p in grid.placements) for ((r, c) in p.cells) {
+                assertTrue(r in 0 until grid.rows && c in 0 until grid.cols)
+            }
+        }
     }
 
     @Test

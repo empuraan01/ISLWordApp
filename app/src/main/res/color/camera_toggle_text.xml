@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mode toggle over the dark camera scrim: dark text on the light checked fill, white otherwise. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="#61FFFFFF" android:state_enabled="false" />
+    <item android:color="#071E26" android:state_checked="true" />
+    <item android:color="@color/camera_on_scrim" />
+</selector>

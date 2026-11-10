@@ -11,16 +11,20 @@ data class PlacedWord(
 )
 
 data class WordSearchGrid(
-    val size: Int,
+    val rows: Int,
+    val cols: Int,
     val letters: Array<CharArray>,
     val placements: List<PlacedWord>
 )
 
 /**
- * Builds a square letter grid containing [target] plus a few decoy words
- * from [pool], each placed once in a straight line (horizontal, vertical,
- * or diagonal, forwards or backwards). Remaining cells are filled with
- * random letters.
+ * Builds a rectangular letter grid (wide, to suit landscape) containing
+ * [target] plus a few decoy words from [pool], each placed once in a
+ * straight line (horizontal, vertical, or diagonal, forwards or
+ * backwards). Remaining cells are filled with random letters.
+ *
+ * The target is placed first on an empty grid in a direction it fits, so
+ * it is always present. Decoys that don't fit are skipped.
  */
 object WordSearchGridGenerator {
 
@@ -35,33 +39,37 @@ object WordSearchGridGenerator {
         target: String,
         pool: List<String>,
         decoyCount: Int = 2,
+        rows: Int = 7,
+        cols: Int = 12,
         random: Random = Random.Default
     ): WordSearchGrid {
+        val gridCols = maxOf(cols, target.length) // the target must always fit horizontally
+        val gridRows = rows
+
         val decoys = pool
             .filter { !it.equals(target, ignoreCase = true) }
+            .filter { it.length <= maxOf(gridRows, gridCols) }
             .shuffled(random)
             .take(decoyCount)
 
         val words = (listOf(target) + decoys).map { it.uppercase() }
-        val longest = words.maxOf { it.length }
-        val size = maxOf(longest + 2, 10)
 
-        val grid = Array(size) { CharArray(size) { ' ' } }
+        val grid = Array(gridRows) { CharArray(gridCols) { ' ' } }
         val placements = mutableListOf<PlacedWord>()
 
         for (word in words) {
-            placeWord(word, grid, size, random)?.let { placements.add(it) }
+            placeWord(word, grid, gridRows, gridCols, random)?.let { placements.add(it) }
         }
 
-        for (r in 0 until size) {
-            for (c in 0 until size) {
+        for (r in 0 until gridRows) {
+            for (c in 0 until gridCols) {
                 if (grid[r][c] == ' ') {
                     grid[r][c] = ('A' + random.nextInt(26))
                 }
             }
         }
 
-        return WordSearchGrid(size, grid, placements)
+        return WordSearchGrid(gridRows, gridCols, grid, placements)
     }
 
     /**
@@ -77,20 +85,29 @@ object WordSearchGridGenerator {
         }
     }
 
+    private fun fits(direction: Pair<Int, Int>, length: Int, rows: Int, cols: Int): Boolean {
+        val (dr, dc) = direction
+        return (dr == 0 || length <= rows) && (dc == 0 || length <= cols)
+    }
+
     private fun placeWord(
         word: String,
         grid: Array<CharArray>,
-        size: Int,
+        rows: Int,
+        cols: Int,
         random: Random,
         maxAttempts: Int = 200
     ): PlacedWord? {
+        val usable = directions.filter { fits(it, word.length, rows, cols) }
+        if (usable.isEmpty()) return null
+
         repeat(maxAttempts) {
-            val (dr, dc) = directions.random(random)
+            val (dr, dc) = usable.random(random)
             val reversed = random.nextBoolean()
             val letters = if (reversed) word.reversed() else word
 
-            val (minRow, maxRow) = startBounds(dr, letters.length, size)
-            val (minCol, maxCol) = startBounds(dc, letters.length, size)
+            val (minRow, maxRow) = startBounds(dr, letters.length, rows)
+            val (minCol, maxCol) = startBounds(dc, letters.length, cols)
 
             if (maxRow <= minRow || maxCol <= minCol) return@repeat
 
@@ -101,11 +118,11 @@ object WordSearchGridGenerator {
                 startRow + dr * i to startCol + dc * i
             }
 
-            val fits = cells.withIndex().all { (i, cell) ->
+            val fitsHere = cells.withIndex().all { (i, cell) ->
                 val (r, c) = cell
                 grid[r][c] == ' ' || grid[r][c] == letters[i]
             }
-            if (!fits) return@repeat
+            if (!fitsHere) return@repeat
 
             cells.forEachIndexed { i, (r, c) -> grid[r][c] = letters[i] }
 

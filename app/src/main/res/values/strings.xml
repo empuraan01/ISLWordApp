@@ -1,3 +1,140 @@
 <resources>
-    <string name="app_name">ISLWordApp</string>
+    <string name="app_name">ISL Signs</string>
+    <string name="app_tagline">Learn 20 Indian Sign Language words</string>
+
+    <!-- Common -->
+    <string name="cd_back">Go back</string>
+
+    <!-- Home -->
+    <string name="home_streak">🔥 %1$d-day streak</string>
+    <string name="home_streak_none">Sign one word correctly today to start a streak</string>
+    <string name="home_mastered">%1$d of %2$d words mastered</string>
+    <string name="home_level">Game level %1$d · %2$s</string>
+    <string name="home_play">Play</string>
+    <string name="home_free_practice">Free practice</string>
+    <string name="home_your_words">Your words</string>
+    <string name="home_words_hint">Tap a word to learn and practise it</string>
+
+    <!-- Word status -->
+    <string name="status_not_started">Not started</string>
+    <string name="status_learning">Learning</string>
+    <string name="status_mastered">Mastered</string>
+    <string name="cd_word_card">%1$s, %2$s</string>
+
+    <!-- Word detail -->
+    <string name="detail_clip_coming_soon">Video for this sign coming soon</string>
+    <string name="detail_clip_coming_soon_body">Ask your teacher to show you this sign, then try it here.</string>
+    <string name="detail_replay">Replay</string>
+    <string name="detail_slow">Slow</string>
+    <string name="detail_try_it">Try it</string>
+    <string name="detail_stats">%1$d attempts · %2$d correct</string>
+    <string name="detail_stats_none">Not practised yet</string>
+    <string name="detail_to_master">%1$d of %2$d correct in a row to master</string>
+    <string name="detail_mastered">Mastered. Keep practising to stay sharp.</string>
+    <string name="detail_looks_like">Often confused with %1$s</string>
+    <string name="cd_sign_clip">Video showing the sign for %1$s</string>
+
+    <!-- Camera stage -->
+    <string name="capture_start">Start</string>
+    <string name="capture_cancel">Cancel</string>
+    <string name="capture_done">Done</string>
+    <string name="capture_mode_auto">Hands-free</string>
+    <string name="capture_mode_manual">Manual</string>
+    <string name="capture_idle_auto">Tap Start, then raise your hands. Recording starts after a 3-second countdown.</string>
+    <string name="capture_idle_manual">Tap Start, sign, then tap Done.</string>
+    <string name="capture_waiting">Raise your hands into view</string>
+    <string name="capture_countdown">Get ready…</string>
+    <string name="capture_recording_auto">Signing… lower your hands when you\'re done</string>
+    <string name="capture_recording_manual">Signing… tap Done when you\'re finished</string>
+    <string name="capture_processing">Checking your sign…</string>
+    <string name="cd_countdown">Recording starts in %1$d</string>
+
+    <!-- Framing -->
+    <string name="framing_no_hands">No hands in view</string>
+    <string name="framing_too_close">Move back a little</string>
+    <string name="framing_too_far">Move a little closer</string>
+    <string name="framing_off_center">Keep hands inside the frame</string>
+    <string name="framing_good">Good framing</string>
+
+    <!-- Camera permission -->
+    <string name="permission_title">Camera needed to see your signs</string>
+    <string name="permission_body">The app watches your hands to check your signing. Video stays on your phone and is never recorded or uploaded.</string>
+    <string name="permission_allow">Allow camera</string>
+    <string name="permission_denied_body">Without the camera the app can\'t check your signs. Tap below to try again.</string>
+    <string name="permission_denied_forever_body">Camera access is turned off for this app. Turn it on in Settings › Permissions › Camera.</string>
+    <string name="permission_open_settings">Open Settings</string>
+
+    <!-- Feedback -->
+    <string name="fb_recognized_message">That\'s the sign for %1$s</string>
+    <string name="fb_correct_title">Correct!</string>
+    <string name="fb_correct_message">Nice %1$s sign.</string>
+    <string name="fb_wrong_title">Not quite</string>
+    <string name="fb_wrong_message">That looked like %1$s. Watch %2$s again and retry.</string>
+    <string name="fb_too_short_title">Too short</string>
+    <string name="fb_too_short_message">Hold the sign a little longer before lowering your hands.</string>
+    <string name="fb_out_of_frame_title">Hands out of view</string>
+    <string name="fb_out_of_frame_message">Keep your hands inside the camera frame while signing.</string>
+    <string name="fb_close_call_title">Close call</string>
+    <string name="fb_close_call_message">It looked like %1$s or %2$s. Make the handshape a little clearer.</string>
+    <string name="fb_unclear_title">Not sure</string>
+    <string name="fb_unclear_message">Couldn\'t read that sign. Face the camera in good light and try again.</string>
+    <string name="fb_error_title">Something went wrong</string>
+    <string name="fb_error_message">Couldn\'t check that sign. Please try again.</string>
+
+    <!-- Practice -->
+    <string name="practice_title_free">Free practice</string>
+    <string name="practice_title_target">Practise</string>
+    <string name="practice_sign_this">Sign this word</string>
+    <string name="practice_free_prompt">Sign any of the 20 words</string>
+    <string name="practice_result_placeholder">Your result will appear here</string>
+    <string name="practice_confidence">Confidence</string>
+    <string name="practice_confidence_pct">%1$d%%</string>
+    <string name="practice_details">Details</string>
+    <string name="practice_was_right">Was this right?</string>
+    <string name="cd_was_right_yes">Yes, that was right</string>
+    <string name="cd_was_right_no">No, that was wrong</string>
+    <string name="practice_which_sign">Which sign were you doing?</string>
+    <string name="practice_not_sure">Not sure</string>
+    <string name="practice_thanks">Thanks for the feedback</string>
+    <string name="practice_newly_mastered">🎉 You mastered %1$s!</string>
+    <string name="details_title">Recognition details</string>
+    <string name="details_body">Top guess: %1$s (%2$s)\nRunner-up: %3$s (%4$s)\nMargin: %5$s\nConfident enough: %6$s\nHand frames: %7$d · dropped: %8$d · camera: %9$.1f fps</string>
+    <string name="details_all">All words</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <!-- Game -->
+    <string name="game_title">Play</string>
+    <string name="game_level_chip">Level %1$d</string>
+    <string name="game_level_locked">Level %1$d, locked</string>
+    <string name="game_level_locked_toast">Master %1$d words from level %2$d to unlock</string>
+    <string name="game_round">Word %1$d of %2$d</string>
+    <string name="game_score">Score %1$d</string>
+    <string name="game_warmup">Word-search warm-up</string>
+    <string name="game_find_word">Find %1$s in the letters</string>
+    <string name="game_sign_word">Sign this word</string>
+    <string name="game_hint">Hint</string>
+    <string name="game_skip">Skip</string>
+    <string name="game_next">Next word</string>
+    <string name="game_finish">See results</string>
+    <string name="game_hint_text">Starts with %1$s</string>
+    <string name="game_hint_text_pair">Starts with %1$s · often confused with %2$s</string>
+    <string name="game_stuck">Stuck? Use a hint or skip this word.</string>
+    <string name="game_points">+%1$d points</string>
+    <string name="game_grid_not_quite">Not quite. Drag across the letters of %1$s.</string>
+    <string name="game_grid_decoy">That\'s %1$s. Find %2$s.</string>
+    <string name="game_grid_found">Found it! +%1$d. Now sign it.</string>
+    <string name="game_skipped">Skipped. It\'s been added to your review list.</string>
+    <string name="cd_grid">Letter grid. Find the word %1$s by dragging across its letters.</string>
+
+    <!-- Session summary -->
+    <string name="summary_title">Session complete</string>
+    <string name="summary_score">Score %1$d</string>
+    <string name="summary_signed">Signed %1$d of %2$d words</string>
+    <string name="summary_accuracy">%1$d%% of attempts correct</string>
+    <string name="summary_mastered">Newly mastered: %1$s</string>
+    <string name="summary_review">Review: %1$s</string>
+    <string name="summary_review_none">Nothing to review. Great job!</string>
+    <string name="summary_play_again">Play again</string>
+    <string name="summary_home">Home</string>
 </resources>

@@ -25,11 +25,7 @@ class ISLClassifier(private val context: Context) {
         val margin: Float
     )
 
-    val labels: List<String> = context.assets.open("labels.txt")
-        .bufferedReader()
-        .readLines()
-        .map { it.trim() }
-        .filter { it.isNotEmpty() }
+    val labels: List<String> = Vocabulary.labels(context)
 
     private val sequenceLength = 100
     private val numClasses = labels.size

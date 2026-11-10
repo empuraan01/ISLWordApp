@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#5DD5FC</color>
+    <color name="brand_on_primary">#003544</color>
+    <color name="brand_primary_container">#004D61</color>
+    <color name="brand_on_primary_container">#B7EAFF</color>
+    <color name="brand_secondary">#B3CAD5</color>
+    <color name="brand_on_secondary">#1E333C</color>
+    <color name="brand_secondary_container">#354A53</color>
+    <color name="brand_on_secondary_container">#CFE6F1</color>
+    <color name="brand_tertiary">#FFB870</color>
+    <color name="brand_on_tertiary">#4A2800</color>
+    <color name="brand_tertiary_container">#6A3B00</color>
+    <color name="brand_on_tertiary_container">#FFDCBE</color>
+    <color name="brand_background">#0F1416</color>
+    <color name="brand_on_background">#DEE3E6</color>
+    <color name="brand_surface">#0F1416</color>
+    <color name="brand_on_surface">#DEE3E6</color>
+    <color name="brand_surface_variant">#40484C</color>
+    <color name="brand_on_surface_variant">#BFC8CC</color>
+    <color name="brand_surface_container">#1B2023</color>
+    <color name="brand_outline">#8A9296</color>
+    <color name="brand_error">#FFB4AB</color>
+    <color name="brand_on_error">#690005</color>
+
+    <color name="status_good">#8FD99A</color>
+    <color name="status_good_container">#1E4D25</color>
+    <color name="status_warn">#FFB870</color>
+    <color name="status_warn_container">#5A3600</color>
+    <color name="status_bad">#FFB4AB</color>
+    <color name="status_bad_container">#73120D</color>
+    <color name="status_neutral">#BFC8CC</color>
+    <color name="status_neutral_container">#40484C</color>
+
+    <color name="grid_cell">#265DD5FC</color>
+    <color name="grid_path">#735DD5FC</color>
+    <color name="grid_found">#8C2E7D32</color>
+    <color name="grid_wrong">#8CB3261E</color>
+    <color name="grid_decoy">#668A9296</color>
+</resources>

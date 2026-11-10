@@ -2,32 +2,48 @@
 
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <!-- Only the front camera is used; don't also require a back camera. -->
     <uses-feature
         android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.front"
         android:required="true" />
 
     <application
         android:allowBackup="true"
-        android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
-        android:label="ISL Five Word App"
-        android:supportsRtl="true">
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ISLWordApp">
 
         <activity
-            android:name=".MainActivity"
-            android:screenOrientation="landscape"
-            android:exported="true">
-
+            android:name=".HomeActivity"
+            android:exported="true"
+            android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
 
         <activity
+            android:name=".WordDetailActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".PracticeActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <activity
             android:name=".WordGameActivity"
-            android:screenOrientation="landscape"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="landscape" />
 
     </application>
 

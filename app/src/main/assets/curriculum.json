@@ -1,0 +1,37 @@
+{
+  "_comment": "Look-alike pairs and game levels. Words must match labels.txt (case-insensitive). Levels only limit the game's word pool; Learn and Practice are open for every word. A level unlocks when 'unlockAfterMastered' words of the PREVIOUS level are mastered.",
+  "pairs": [
+    ["Absent", "Approve"],
+    ["Red", "Green"],
+    ["Today", "Yesterday"],
+    ["Brain", "Heart"],
+    ["Book", "Pen"],
+    ["Chair", "Sofa"],
+    ["Computer", "Laptop"],
+    ["Cat", "Dog"],
+    ["Game", "Sports"],
+    ["Tomato", "Onion"]
+  ],
+  "levels": [
+    {
+      "number": 1,
+      "title": "Starter words",
+      "words": ["Absent", "Red", "Today", "Brain", "Book", "Chair", "Computer", "Cat", "Game", "Tomato"],
+      "unlockAfterMastered": 0
+    },
+    {
+      "number": 2,
+      "title": "Partner words",
+      "words": ["Approve", "Green", "Yesterday", "Heart", "Pen", "Sofa", "Laptop", "Dog", "Sports", "Onion"],
+      "unlockAfterMastered": 5
+    },
+    {
+      "number": 3,
+      "title": "Look-alikes",
+      "words": ["Absent", "Approve", "Red", "Green", "Today", "Yesterday", "Brain", "Heart", "Book", "Pen",
+                "Chair", "Sofa", "Computer", "Laptop", "Cat", "Dog", "Game", "Sports", "Tomato", "Onion"],
+      "unlockAfterMastered": 5,
+      "pairDrill": true
+    }
+  ]
+}
